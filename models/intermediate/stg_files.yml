@@ -1,0 +1,11 @@
+sources:
+  - name: staging
+    description: Staging tables
+    database: analytics
+    schema: staging
+
+    tables:
+      - name: stg_customers  
+      - name: stg_plans  
+      - name: stg_subscriptions  
+

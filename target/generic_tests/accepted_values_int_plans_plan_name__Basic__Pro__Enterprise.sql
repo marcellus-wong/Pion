@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="plan_name", model=get_where_subquery(ref('int_plans')), values=["Basic","Pro","Enterprise"]) }}
