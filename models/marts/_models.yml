@@ -1,0 +1,45 @@
+models:
+  - name: dim_customers  
+    description: One row per customer - Includes customer attributes, subscription summary metrics and current plan status
+    columns:
+
+      - name: customer_id
+        data_tests:
+        - not_null
+        - unique
+
+      - name: ltv
+        data_tests:
+        - not_null
+
+      - name: current_subscription_status
+        data_tests:
+        - accepted_values:  
+            arguments:
+              values: ['active', 'cancelled', 'pending']
+
+      - name: highest_tier_plan
+        data_tests:
+        - accepted_values:
+            arguments:
+              values: ['Basic', 'Pro', 'Enterprise']      
+
+
+  - name: fct_mrr_monthly  
+    description: One row per customer per month with MRR
+    columns:
+
+      - name: month_start
+        data_tests:
+        - not_null
+
+      - name: mrr
+        data_tests:
+        - not_null
+
+      - name: plan_name
+        data_tests:
+        - not_null
+        - accepted_values:
+            arguments:
+              values: ['Basic', 'Pro', 'Enterprise']  

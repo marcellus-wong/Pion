@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="plan_name", model=get_where_subquery(ref('fct_mrr_monthly')), values=["Basic","Pro","Enterprise"]) }}

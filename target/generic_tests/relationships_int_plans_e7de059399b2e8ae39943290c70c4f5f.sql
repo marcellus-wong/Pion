@@ -1,1 +1,0 @@
-{{ test_relationships(column_name="plan_id", field="plan_id", model=get_where_subquery(ref('int_plans')), to=ref('int_subscriptions')) }}

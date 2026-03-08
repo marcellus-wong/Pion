@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="highest_tier_plan", model=get_where_subquery(ref('dim_customers')), values=["Basic","Pro","Enterprise"]) }}

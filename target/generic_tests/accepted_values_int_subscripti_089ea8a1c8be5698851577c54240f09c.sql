@@ -1,1 +1,0 @@
-{{ test_accepted_values(column_name="subscription_status", model=get_where_subquery(ref('int_subscriptions')), values=["canceled","pending","active","cancelled"]) }}

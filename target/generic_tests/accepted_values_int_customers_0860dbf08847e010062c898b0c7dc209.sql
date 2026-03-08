@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="customer_marketing_source", model=get_where_subquery(ref('int_customers')), values=["referral","paid_social","google_ads","organic"]) }}

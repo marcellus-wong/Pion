@@ -1,0 +1,1 @@
+{{ test_not_null(column_name="month_start", model=get_where_subquery(ref('fct_mrr_monthly'))) }}

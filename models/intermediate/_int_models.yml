@@ -1,0 +1,83 @@
+models:
+  - name: int_customers  
+    columns:
+
+      - name: customer_id
+        data_tests:
+        - unique
+        - not_null
+
+      - name: customer_email
+        data_tests:
+        - not_null
+        - unique
+
+      - name: customer_first_name
+        data_tests:
+        - not_null
+
+      - name: customer_signup_date
+        data_tests:
+        - not_null
+
+      - name: customer_marketing_source
+        data_tests:
+        - accepted_values:
+            arguments:
+              values: ['referral', 'paid_social', 'google_ads', 'organic']
+
+
+
+  - name: int_plans  
+    columns:
+
+      - name: plan_id
+        data_tests:
+        - unique
+        - not_null
+
+      - name: plan_name
+        data_tests:
+        - accepted_values:
+            arguments:
+              values: ['Basic', 'Pro', 'Enterprise']
+
+      - name: monthly_plan_cost
+        data_tests:
+        - not_null
+
+
+
+  - name: int_subscriptions  
+    columns:
+      - name: subscription_id
+        data_tests:
+        - unique
+        - not_null
+        
+      - name: plan_id
+        data_tests:
+        - not_null
+        - relationships:
+            arguments:
+              to: ref('int_plans')
+              field: plan_id
+
+      - name: customer_id
+        data_tests:
+        - not_null
+        - relationships:
+            arguments:
+              to: ref('int_customers')
+              field: customer_id
+
+      - name: subscription_start_date
+        data_tests:
+        - not_null
+
+      - name: subscription_status
+        data_tests:
+        - not_null
+        - accepted_values:
+            arguments:
+              values: ['pending', 'active', 'cancelled']

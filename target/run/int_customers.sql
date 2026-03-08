@@ -5,7 +5,11 @@
   
   
   as (
-    SELECT
+    -- Splitting customer name into first and sceond name for CRM campaigns
+-- Transforms None in region to NULL
+
+
+SELECT
 
 customer_id
 , initcap(split_part(trim(customer_name), ' ', 1)) as customer_first_name
@@ -13,7 +17,7 @@ customer_id
 , customer_email
 , signup_at as customer_signup_timestamp
 , date(signup_at) as customer_signup_date
-, region_raw as customer_region
+, nullif(region_raw, 'None') as customer_region
 , marketing_source_raw as customer_marketing_source
 
 from 

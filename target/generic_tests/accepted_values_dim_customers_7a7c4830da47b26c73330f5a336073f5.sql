@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="current_subscription_status", model=get_where_subquery(ref('dim_customers')), values=["active","cancelled","pending"]) }}
